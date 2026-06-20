@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #0a0a0f;
+  background-image: radial-gradient(ellipse at top, #1a0a00 0%, #0a0a0f 60%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel", serif;
+  color: #f0e6d3;
+}
+.app {
+  background: rgba(15, 10, 5, 0.95);
+  border: 1px solid #cc5500;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 0 30px rgba(204, 85, 0, 0.3);
+}
+/* Tab */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.tab {
+  flex: 1;
+  padding: 10px 0;
+  background: transparent;
+  border: 1px solid #cc5500;
+  border-radius: 8px;
+  color: #cc5500;
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+.tab:hover {
+  background: rgba(204, 85, 0, 0.1);
+}
+
+.tab.active {
+  background: #cc5500;
+  color: #0a0a0f;
+  font-weight: 700;
+}
+/* Screen */
+.screen {
+  display: block;
+}
+.screen.active {
+  display: block;
+}
+
+/* Inputs */
+.inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.group input {
+  width: 70px;
+  text-align: center;
+  font-size: 20px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  padding: 8px 4px;
+  background: #0f0a05;
+  border: 1px solid #cc5500;
+  border-radius: 6px;
+  color: #f0a050;
+  outline: none;
+}
+
+.group input:focus {
+  border-color: #ff8c00;
+  box-shadow: 0 0 8px rgba(255, 140, 0, 0.4);
+}
+
+.sep {
+  font-size: 28px;
+  font-weight: 700;
+  color: #cc5500;
+  margin-top: 16px;
+}
+
+/* Display */
+.display {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+.display h1 {
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #f0a050;
+  text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+.display h1.danger {
+  color: #e63030;
+  text-shadow: 0 0 20px rgba(230, 48, 48, 0.6);
+}
+
+#sw-ms {
+  font-size: 22px;
+  color: #7a5a3a;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.progress-wrap {
+  background: #1a0f05;
+  border-radius: 99px;
+  height: 6px;
+  margin: 0.8rem 0 1.2rem;
+  border: 1px solid #3a2010;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: #cc5500;
+  transition: width 0.5s linear, background 0.3s;
+}
+
+.progress-bar.danger {
+  background: #e63030;
+}
+
+/* ---- DONE MESSAGE ---- */
+.done-msg {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e63030;
+  letter-spacing: 2px;
+  min-height: 22px;
+  margin-bottom: 0.5rem;
+}
+
+/* ---- BUTTONS ---- */
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.controls button {
+  flex: 1;
+  padding: 12px 0;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #cc5500;
+  background: transparent;
+  color: #cc5500;
+  transition: all 0.2s;
+}
+
+.controls button:hover:not(:disabled) {
+  background: rgba(204, 85, 0, 0.15);
+}
+
+.controls button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.controls button.primary {
+  background: #cc5500;
+  color: #0a0a0f;
+}
+
+.controls button.primary:hover {
+  background: #ff8c00;
+  border-color: #ff8c00;
+}
+
+.controls button.pause {
+  background: #8b0000;
+  border-color: #e63030;
+  color: #ff6b6b;
+}
+
+.controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---- LAPS ---- */
+#sw-laps {
+  margin-top: 1.5rem;
+  border-top: 1px solid #2a1505;
+  padding-top: 1rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+#sw-laps:empty {
+  display: none;
+}
+
+.laps-title {
+  font-size: 10px;
+  color: #cc5500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid #1a0f05;
+  color: #f0e6d3;
+  letter-spacing: 1px;
+}
+
+.lap-item span:first-child {
+  color: #7a5a3a;
+}
+
+.lap-item.fastest {
+  color: #cc5500;
+}
+
+.lap-item.fastest span:first-child {
+  color: #cc5500;
+}
+
+.lap-item.slowest {
+  color: #e63030;
+}
+
+.lap-item.slowest span:first-child {
+  color: #e63030;
+}
